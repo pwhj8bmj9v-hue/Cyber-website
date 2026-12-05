@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield 360 | מעטפת אבטחת סייבר, PT ותיקון ממצאים לעסקים</title>
+    <meta name="description" content="שירותי אבטחת מידע וסייבר מקצה לקצה לעסקים: אבטחת שרתי IIS וסיסטם, אבטחת קוד ואפליקציות, הקשחת Google Workspace, בדיקות חדירות (PT) לסביבות פיתוח ומתן מענה מלא לממצאים.">
+    
+    <!-- Google Fonts: Heebo & JetBrains Mono for tech numbers/tags -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            950: '#050811',
+                            900: '#090E1A',
+                            800: '#0F172A',
+                            700: '#1E293B',
+                            cyan: '#06B6D4',
+                            emerald: '#10B981',
+                            blue: '#3B82F6'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050811;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        /* Subtle Cyber Grid Background */
+        .bg-cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+        }
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.15);
+        }
+        /* Glowing Text Gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #38BDF8 0%, #2DD4BF 50%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4;
+        }
+        /* Scanline Subtle Animation for Dashboard */
+        @keyframes scanline {
+            0% { top: 0%; opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.5; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .scan-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #06B6D4, transparent);
+            animation: scanline 4s linear infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- =====================================================================
+         הגדרות עסק מרכזיות (קל לעריכה לפני העלאה ל-GitHub Pages)
+         שנה את הפרטים באובייקט SITE_CONFIG למטה והם יתעדכנו אוטומטית בכל האתר!
+    ====================================================================== -->
+    <script>
+        const SITE_CONFIG = {
+            brandName: "CyberShield 360",
+            brandTagline: "מעטפת סייבר, PT ותיקון ממצאים מקצה לקצה",
+            phoneDisplay: "050-000-0000",          // מספר טלפון לתצוגה באתר
+            phoneClean: "972500000000",           // מספר לוואטסאפ (קידומת 972 ללא 0 בהתחלה)
+            email: "security@cybershield360.co.il", // כתובת אימייל ליצירת קשר
+            location: "מרכז ופריסה ארצית / שירות מרחוק ובאתר הלקוח",
+            hours: "א׳-ה׳ 08:30 - 18:30 | מענה לחירום 24/7"
+        };
+    </script>
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- ======================== STICKY NAVBAR ======================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cyber-950/80 backdrop-blur-lg border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center shadow-lg shadow-cyan-500/10 group-hover:border-cyan-400 transition">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-cyan-400"></i>
+                    </div>
+                    <div>
+                        <span data-brand-name class="text-xl font-extrabold tracking-tight text-white block leading-none">CyberShield 360</span>
+                        <span class="text-xs text-cyan-400/90 font-medium">איתור. הקשחה. תיקון ממצאים.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#services" class="hover:text-cyan-400 transition">תחומי התמחות</a>
+                    <a href="#team-advantage" class="hover:text-cyan-400 transition">הצוות הרב-תחומי</a>
+                    <a href="#methodology" class="hover:text-cyan-400 transition">תהליך העבודה</a>
+                    <a href="#estimator" class="hover:text-cyan-400 transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        אבחון חשיפה מהיר
+                    </a>
+                    <a href="#faq" class="hover:text-cyan-400 transition">שאלות נפוצות</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        <span>תיאום שיחת אפיון</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="פתח תפריט" class="lg:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-cyan-400 transition">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cyber-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">תחומי התמחות</a>
+            <a href="#team-advantage" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">הצוות הרב-תחומי שלנו</a>
+            <a href="#methodology" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">מתודולוגיית עבודה</a>
+            <a href="#estimator" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 font-semibold">מחשבון אבחון אבטחה לעסק</a>
+            <a href="#faq" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">שאלות נפוצות</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-center block shadow-lg">
+                    תיאום שיחת ייעוץ ללא התחייבות
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== HERO SECTION ======================== -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-cyber-grid z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Right Column: Value Proposition (RTL) -->
+                <div class="lg:col-span-7 space-y-7 text-right">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span>מומחי סייבר, אנשי סיסטם, מפתחים ובודקי PT תחת קורת גג אחת</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white">
+                        לא משאירים אתכם רק עם דו״ח ממצאים —
+                        <span class="text-gradient block mt-1">אנחנו גם מתקנים אותם בפועל.</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+                        מעטפת אבטחת מידע שלמה לסביבה הממוחשבת של העסק: מהקשחת שרתי <strong class="text-white font-semibold">IIS וסיסטם</strong>, דרך אבטחת <strong class="text-white font-semibold">קוד ואפליקציות</strong> והגנת <strong class="text-white font-semibold">Google Workspace</strong>, ועד בדיקות חדירות (<strong class="text-white font-semibold">PT</strong>) לסביבות פיתוח וסגירת הפרצות בשטח.
+                    </p>
+
+                    <!-- Quick Capabilities Pills -->
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm flex items-center gap-1.5">
+                            <i data-lucide="server" class="w-4 h-4 text-cyan-400"></i> הקשחת IIS וסיסטם
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm flex items-center gap-1.5">
+                            <i data-lucide="code-2" class="w-4 h-4 text-emerald-400"></i> אבטחת קוד ואפליקציות
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm flex items-center gap-1.5">
+                            <i data-lucide="cloud-cog" class="w-4 h-4 text-blue-400"></i> Google Workspace
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm flex items-center gap-1.5">
+                            <i data-lucide="crosshair" class="w-4 h-4 text-rose-400"></i> PT לפיתוח + תיקון ממצאים
+                        </span>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-3">
+                        <a href="#estimator" class="px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-base shadow-xl shadow-cyan-500/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                            <i data-lucide="radar" class="w-5 h-5"></i>
+                            <span>התחל אבחון אבטחה מהיר לעסק</span>
+                        </a>
+                        <a href="#services" class="px-7 py-4 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-700 hover:border-cyan-500/50 font-semibold text-base transition flex items-center justify-center gap-2">
+                            <span>גלה את סל השירותים</span>
+                            <i data-lucide="arrow-down-left" class="w-5 h-5 text-cyan-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Left Column: Interactive Live Defense Architecture Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative glass-card rounded-2xl p-6 sm:p-7 shadow-2xl overflow-hidden border border-slate-700/80">
+                        <div class="scan-bar"></div>
+                        
+                        <!-- Card Header -->
+                        <div class="flex items-center justify-between pb-5 mb-5 border-b border-slate-800">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
+                                <span class="text-sm font-bold text-white tracking-wide">סטטוס הגנת סביבה ארגונית 360°</span>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ACTIVE SHIELD</span>
+                        </div>
+
+                        <!-- Interactive Defense Layers -->
+                        <div class="space-y-3.5">
+                            <!-- Layer 1: IIS & System -->
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 transition group">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 rounded-lg bg-cyan-500/15 text-cyan-400">
+                                            <i data-lucide="server-cog" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-sm font-bold text-white">שרתי IIS ותשתיות סיסטם</h3>
+                                            <p class="text-xs text-slate-400">הקשחת Windows Server, הרשאות, TLS ו-Headers</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">מוקשח ✓</span>
+                                </div>
+                            </div>
+
+                            <!-- Layer 2: AppSec & Code -->
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 transition group">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 rounded-lg bg-emerald-500/15 text-emerald-400">
+                                            <i data-lucide="file-code-2" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-sm font-bold text-white">קוד, API ואפליקציות ארגוניות</h3>
+                                            <p class="text-xs text-slate-400">סקר קוד, מניעת הזרקות, OWASP Top 10</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">מאובטח ✓</span>
+                                </div>
+                            </div>
+
+                            <!-- Layer 3: Google Workspace -->
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 transition group">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 rounded-lg bg-blue-500/15 text-blue-400">
+                                            <i data-lucide="mail-check" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-sm font-bold text-white">סביבת Google Workspace</h3>
+                                            <p class="text-xs text-slate-400">DMARC/DKIM, מניעת דלף מידע (DLP), בקרת Admin</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">מנטר ✓</span>
+                                </div>
+                            </div>
+
+                            <!-- Layer 4: Dev PT & Hands-on Remediation -->
+                            <div class="p-3.5 rounded-xl bg-gradient-to-l from-cyan-950/60 to-slate-900/90 border border-cyan-500/40 transition">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 rounded-lg bg-cyan-500/20 text-cyan-300">
+                                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-sm font-bold text-white">בדיקות PT לפיתוח + תיקון ממצאים</h3>
+                                            <p class="text-xs text-cyan-200/80">איתור חולשות לפני פרודקשן וסגירה ע״י הצוות שלנו</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-mono text-cyan-300 bg-cyan-500/20 px-2.5 py-1 rounded-md border border-cyan-400/30">End-to-End</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Summary Bar -->
+                        <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                            <span>צוות משולב: <strong class="text-slate-200">Cyber • System • Dev • PT</strong></span>
+                            <span class="text-cyan-400 font-semibold">0 פערים פתוחים</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== PROBLEM VS SOLUTION BANNER ======================== -->
+    <section class="relative z-10 py-10 border-y border-slate-800/80 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-6 text-right">
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-950/50 border border-slate-800/80">
+                    <div class="p-2.5 rounded-xl bg-rose-500/10 text-rose-400 shrink-0 mt-0.5">
+                        <i data-lucide="file-warning" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">הבעיה בשוק הסייבר הרגיל</h3>
+                        <p class="text-sm text-slate-400 mt-1">רוב יועצי האבטחה מגישים דו״ח PDF של 120 עמודים ונעלמים — ומשאירים את אנשי ה-IT והמפתחים שלכם לשבור את הראש לבד.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-950/50 border border-cyan-500/30">
+                    <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 shrink-0 mt-0.5">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">הכוח המשולב שלנו</h3>
+                        <p class="text-sm text-slate-400 mt-1">אצלנו פועלים יחד חוקרי PT, אנשי סיסטם מנוסים ומפתחי תוכנה שמדברים את השפה הטכנית ומבצעים את ההקשחות והתיקונים בעצמם.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-950/50 border border-emerald-500/30">
+                    <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0 mt-0.5">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">התוצאה לעסק שלך</h3>
+                        <p class="text-sm text-slate-400 mt-1">סביבת פיתוח, שרתי IIS, אפליקציות ו-Google Workspace מוגנים באמת, עם אימות חוזר (Retest) ואפס חיכוך מיותר מול הצוות הפנימי.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== CORE SERVICES SECTION ======================== -->
+    <section id="services" class="relative z-10 py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-cyan-400 font-bold text-sm tracking-wider uppercase">מעטפת שירותים מקיפה לעסק</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white">כל שכבות המחשוב של העסק מוגנות במקום אחד</h2>
+                <p class="text-slate-400 text-lg">בחר תחום כדי לראות מה בדיוק אנחנו בודקים, מקשיחים ומתקנים בארגון שלך:</p>
+            </div>
+
+            <!-- Interactive Service Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Service 1: IIS & System Security -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
+                            <i data-lucide="server" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">אבטחת שרתי IIS ותשתיות סיסטם</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            הקשחה עמוקה של שרתי Windows ו-IIS המריצים את מערכות הליבה והאתרים של העסק, מניעת ניצול הרשאות וחסימת וקטורי תקיפה תשתיתיים.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-slate-800 pt-4">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0 mt-1"></i>
+                                <span>הקשחת Application Pools, הרשאות NTFS ובידוד תהליכים</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0 mt-1"></i>
+                                <span>הגדרת Security Headers (CSP, HSTS), הצפנות TLS/SSL וכיבוי פרוטוקולים מיושנים</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0 mt-1"></i>
+                                <span>הקשחת Active Directory, פורטים, Firewall וניהול עדכוני אבטחה</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="selectServiceForContact('אבטחת שרתי IIS ותשתיות סיסטם')" class="mt-7 w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-semibold text-sm border border-slate-700 hover:border-cyan-400 transition flex items-center justify-center gap-2">
+                        <span>בקש הצעה לאבטחת IIS וסיסטם</span>
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2: Code & Application Security -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+                            <i data-lucide="code-2" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">אבטחת קוד ואפליקציות (AppSec)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            בדיקה והגנה על קוד המקור, מערכות ה-Web וממשקי ה-API שלכם על ידי מומחי אבטחה שמגיעים מעולם הפיתוח ומבינים ארכיטקטורת תוכנה.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-slate-800 pt-4">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>סקר קוד מאובטח (Secure Code Review) ידני ואוטומטי</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>מניעת חולשות OWASP Top 10: הזרקות SQLi, XSS, שבירת אימות ו-IDOR</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>אבטחת מפתחות, ניהול Secrets, הגנת API וליווי צוותי הפיתוח</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="selectServiceForContact('אבטחת קוד ואפליקציות (AppSec)')" class="mt-7 w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 font-semibold text-sm border border-slate-700 hover:border-emerald-400 transition flex items-center justify-center gap-2">
+                        <span>בקש הצעה לאבטחת קוד ואפליקציות</span>
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3: Google Workspace Security -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-6">
+                            <i data-lucide="cloud-lock" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">אבטחת Google Workspace</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            סגירת פרצות בענן הארגוני: מניעת השתלטות על תיבות מייל, חסימת התחזות לדומיין של החברה ושליטה מלאה על שיתוף מסמכים רגישים ב-Drive.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-slate-800 pt-4">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-blue-400 shrink-0 mt-1"></i>
+                                <span>הקשחת Admin Console, אכיפת 2FA/MFA חכם ובקרת גישה מבוססת הקשר</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-blue-400 shrink-0 mt-1"></i>
+                                <span>הגדרת רשומות SPF, DKIM ו-DMARC למניעת פישינג וזיוף מיילים</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-blue-400 shrink-0 mt-1"></i>
+                                <span>חוקי מניעת דלף מידע (DLP) ב-Drive וניקוי הרשאות של אפליקציות צד ג׳ (OAuth)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="selectServiceForContact('הקשחת ואבטחת Google Workspace')" class="mt-7 w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-blue-500 hover:text-slate-950 text-blue-300 font-semibold text-sm border border-slate-700 hover:border-blue-400 transition flex items-center justify-center gap-2">
+                        <span>בקש הצעה לאבטחת Google Workspace</span>
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4: PT for Dev & Staging Environments -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-6">
+                            <i data-lucide="crosshair" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">בדיקות חדירות (PT) לסביבת פיתוח</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            סימולציית תקיפה מבוקרת (Black / Grey / White Box) על סביבות Dev, Staging ו-Pre-Prod כדי לתפוס פרצות קריטיות *לפני* שהן עולות לאוויר.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-slate-800 pt-4">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-rose-400 shrink-0 mt-1"></i>
+                                <span>בדיקות חדירות מותאמות לקצב הפיתוח ללא השבתת עבודת המתכנתים</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-rose-400 shrink-0 mt-1"></i>
+                                <span>איתור חולשות לוגיקה עסקית שסורקים אוטומטיים מפספסים</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-rose-400 shrink-0 mt-1"></i>
+                                <span>דו״ח ממצאים ממוקד, ברור ומתועדף לפי רמת סיכון עסקית אמיתית</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="selectServiceForContact('בדיקת חדירות (PT) לסביבת פיתוח / ייצור')" class="mt-7 w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-rose-500 hover:text-white text-rose-300 font-semibold text-sm border border-slate-700 hover:border-rose-400 transition flex items-center justify-center gap-2">
+                        <span>תאם בדיקת PT לסביבת פיתוח</span>
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5: Full Remediation (Spanning 2 columns on LG) -->
+                <div class="glass-card rounded-2xl p-7 lg:col-span-2 bg-gradient-to-br from-slate-900/90 via-cyan-950/30 to-emerald-950/30 border-cyan-500/40 flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                                <i data-lucide="shield-alert" class="w-7 h-7"></i>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                                שירות הדגל • כולל דו״חות PT של ספקים חיצוניים
+                            </span>
+                        </div>
+                        
+                        <h3 class="text-2xl font-black text-white mb-3">איתור ממצאים ומתן מענה מלא בשטח (Hands-On Remediation)</h3>
+                        <p class="text-slate-200 text-base leading-relaxed mb-6">
+                            קיבלתם דו״ח ממצאים מלקוח אנטרפרייז, מרגולטור או מבדיקת PT שביצעתם ואין לכם זמן או כוח אדם לטפל בכל סעיף? הצוות המשולב שלנו נכנס לעובי הקורה, מתקן את הליקויים בקוד, בשרתי ה-IIS, בסיסטם ובענן — ומבצע בדיקת אימות חוזרת עד לסגירה מלאה.
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 gap-4 border-t border-slate-800/90 pt-5 text-sm text-slate-200">
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>תיקון חולשות קוד ישירות מול ה-Repository בשיתוף צוות הפיתוח או באופן עצמאי</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>סגירת פערי תשתית, הקשחת IIS, הרשאות רשת ו-Google Workspace</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>תעדוף חכם: מנטרלים קודם את הפרצות הקריטיות שמסכנות את רציפות העסק</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>בדיקת Retest מלאה והנפקת אישור סגירת ממצאים מסודר להנהלה וללקוחות</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-7 pt-2 flex flex-col sm:flex-row gap-3">
+                        <button onclick="selectServiceForContact('טיפול ותיקון ממצאי אבטחה / PT מקצה לקצה')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <i data-lucide="wrench" class="w-4 h-4"></i>
+                            <span>יש לי ממצאים שדורשים מענה — דברו איתי</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== MULTIDISCIPLINARY TEAM ADVANTAGE ======================== -->
+    <section id="team-advantage" class="relative z-10 py-20 lg:py-28 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Right Text -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-emerald-400 font-bold text-sm tracking-wider uppercase">הנבחרת שלנו</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+                        4 דיסציפלינות טכנולוגיות שעובדות בסינרגיה עבור העסק שלך
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        אבטחת סייבר אמיתית לא יכולה להישאר בתיאוריה. כיוון שהצוות שלנו כולל מומחי סייבר, אנשי סיסטם, מפתחים וחוקרי PT שעובדים יחד ביומיום — כל ממצא מקבל פתרון הנדסי מדויק שלא שובר את המערכות הקיימות של הארגון.
+                    </p>
+                    <div class="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-sm text-cyan-200 flex items-start gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i>
+                        <span>חיסכון אדיר בזמן ובכסף: במקום לתאם בין חברת PT, ספק IT חיצוני ובית תוכנה – יש לכם כתובת אחת שלוקחת אחריות מלאה.</span>
+                    </div>
+                </div>
+
+                <!-- Left 4 Pillars Grid -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+                    <!-- Pillar 1 -->
+                    <div class="glass-card rounded-2xl p-6 border-t-2 border-t-cyan-400">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="p-2.5 rounded-xl bg-cyan-500/15 text-cyan-400">
+                                <i data-lucide="shield" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">מומחי אבטחת סייבר</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            מובילים את אסטרטגיית ההגנה, ניהול הסיכונים, ארכיטקטורת האבטחה והתאמת בקרות ההגנה לדרישות רגולציה ולקוחות קצה.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="glass-card rounded-2xl p-6 border-t-2 border-t-blue-400">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="p-2.5 rounded-xl bg-blue-500/15 text-blue-400">
+                                <i data-lucide="hard-drive" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">אנשי סיסטם ותשתיות</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            מומחי Windows Server, הקשחת שרתי IIS, רשתות, הרשאות וניהול מאובטח של סביבות ענן ו-Google Workspace.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="glass-card rounded-2xl p-6 border-t-2 border-t-emerald-400">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400">
+                                <i data-lucide="terminal-square" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">אנשי פיתוח (Developers)</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            קוראים וכותבים קוד חי: מזהים כשלי אבטחה באפליקציה ומבצעים תיקוני קוד נקיים ובטוחים מבלי לפגוע בביצועים או בלוגיקה העסקית.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="glass-card rounded-2xl p-6 border-t-2 border-t-rose-400">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="p-2.5 rounded-xl bg-rose-500/15 text-rose-400">
+                                <i data-lucide="bug" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">חוקרי חדירות (מומחי PT)</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            חושבים כמו תוקפים אמיתיים כדי לאתר שרשראות תקיפה מורכבות בסביבות הפיתוח והייצור לפני שהאקרים יגלו אותן.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== METHODOLOGY TIMELINE ======================== -->
+    <section id="methodology" class="relative z-10 py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-cyan-400 font-bold text-sm tracking-wider uppercase">מתודולוגיה מוכחת</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">איך אנחנו מאבטחים את הארגון ב-4 שלבים ברורים</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="glass-card rounded-2xl p-6 relative">
+                    <span class="font-mono text-4xl font-black text-cyan-500/20 absolute top-4 left-5">01</span>
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-4">
+                        <i data-lucide="map" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">מיפוי שטח התקיפה</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        סריקה ומיפוי של כל נכסי המחשוב: שרתי IIS, סביבות פיתוח, קוד מקור, חשבונות Google Workspace וממשקים חיצוניים.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card rounded-2xl p-6 relative">
+                    <span class="font-mono text-4xl font-black text-cyan-500/20 absolute top-4 left-5">02</span>
+                    <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-4">
+                        <i data-lucide="scan-eye" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">בדיקות PT וסקר עומק</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        ביצוע תקיפה מבוקרת בסביבת הפיתוח/ייצור, סקירת הקוד ובדיקת הגדרות סיסטם וענן לאיתור כל נקודת תורפה.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card rounded-2xl p-6 relative border-cyan-500/40">
+                    <span class="font-mono text-4xl font-black text-emerald-500/25 absolute top-4 left-5">03</span>
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+                        <i data-lucide="hammer" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">תיקון והקשחה בפועל</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        אנשי הפיתוח והסיסטם שלנו מתקנים את הממצאים בקוד, מקשיחים את ה-IIS ונועלים את הגדרות Google Workspace.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="glass-card rounded-2xl p-6 relative">
+                    <span class="font-mono text-4xl font-black text-cyan-500/20 absolute top-4 left-5">04</span>
+                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4">
+                        <i data-lucide="badge-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">אימות (Retest) ושימור</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        בדיקת חדירות חוזרת לאימות סגירת כל הממצאים, הפקת דו״ח מסכם נקי והטמעת נהלי עבודה מאובטחים להמשך.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== INTERACTIVE SCOPE ESTIMATOR ======================== -->
+    <section id="estimator" class="relative z-10 py-20 lg:py-28 bg-gradient-to-b from-slate-900/60 to-cyber-950 border-y border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                    <i data-lucide="sliders" class="w-4 h-4"></i> כלי אבחון אינטראקטיבי
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">התאם לעסק שלך תוכנית הגנה ב-30 שניות</h2>
+                <p class="text-slate-400">סמן את המרכיבים הקיימים או הנדרשים כרגע בעסק שלך, וקבל המלצת צוות ומעטפת מותאמת אישית:</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-700/80">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Checkboxes Selection -->
+                    <div class="lg:col-span-7 space-y-3.5">
+                        <p class="text-sm font-bold text-slate-300 mb-2">סמן את הצרכים הרלוונטיים לארגון שלך (ניתן לבחור מספר אפשרויות):</p>
+                        
+                        <label class="scope-option flex items-start gap-3.5 p-4 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-500/60 cursor-pointer transition">
+                            <input type="checkbox" value="הקשחת שרתי IIS וסיסטם" data-team="מומחה סיסטם + ארכיטקט סייבר" data-action="הקשחת Windows Server/IIS, הרשאות, TLS והגנת תשתית" checked class="scope-checkbox mt-1 w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                            <div>
+                                <span class="font-bold text-white block text-sm sm:text-base">אנחנו מריצים שרתי IIS / Windows ותשתיות סיסטם</span>
+                                <span class="text-xs text-slate-400">צורך בבדיקת קונפיגורציה, הקשחת שרתים וסגירת פרצות רשת והרשאות</span>
+                            </div>
+                        </label>
+
+                        <label class="scope-option flex items-start gap-3.5 p-4 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-500/60 cursor-pointer transition">
+                            <input type="checkbox" value="אבטחת קוד ואפליקציות" data-team="מפתח מאובטח (AppSec) + חוקר סייבר" data-action="סקר קוד, אבטחת API ומניעת חולשות OWASP באפליקציה" checked class="scope-checkbox mt-1 w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                            <div>
+                                <span class="font-bold text-white block text-sm sm:text-base">יש לנו קוד, מערכת Web או אפליקציה בפיתוח עצמי / מיקור חוץ</span>
+                                <span class="text-xs text-slate-400">צורך בסקירת קוד, אבטחת API והגנה על מידע עסקי ולקוחות</span>
+                            </div>
+                        </label>
+
+                        <label class="scope-option flex items-start gap-3.5 p-4 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-500/60 cursor-pointer transition">
+                            <input type="checkbox" value="הקשחת Google Workspace" data-team="מומחה ענן וסיסטם" data-action="הקשחת Admin, הגדרת DMARC/DKIM, אכיפת MFA ומניעת דלף מידע" class="scope-checkbox mt-1 w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                            <div>
+                                <span class="font-bold text-white block text-sm sm:text-base">הארגון עובד עם Google Workspace (מיילים, Drive, משתמשים)</span>
+                                <span class="text-xs text-slate-400">מניעת התחזות ופישינג, בקרת הרשאות שיתוף והקשחת ממשק הניהול</span>
+                            </div>
+                        </label>
+
+                        <label class="scope-option flex items-start gap-3.5 p-4 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-500/60 cursor-pointer transition">
+                            <input type="checkbox" value="בדיקת PT לסביבת פיתוח" data-team="צוות מומחי PT (בדיקות חדירות)" data-action="סימולציית תקיפה מבוקרת על סביבת הפיתוח לפני עלייה לאוויר" class="scope-checkbox mt-1 w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                            <div>
+                                <span class="font-bold text-white block text-sm sm:text-base">אנחנו צריכים בדיקת חדירות (PT) לסביבת פיתוח / Staging</span>
+                                <span class="text-xs text-slate-400">איתור פרצות מוקדם בתהליך הפיתוח ועמידה בדרישות לקוחות ורגולציה</span>
+                            </div>
+                        </label>
+
+                        <label class="scope-option flex items-start gap-3.5 p-4 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-500/60 cursor-pointer transition">
+                            <input type="checkbox" value="תיקון ממצאים קיימים (Remediation)" data-team="צוות משולב: פיתוח + סיסטם + אימות PT" data-action="ביצוע התיקונים בפועל מתוך דו״ח ממצאים ובדיקת Retest מלאה" class="scope-checkbox mt-1 w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                            <div>
+                                <span class="font-bold text-white block text-sm sm:text-base">כבר יש לנו דו״ח ממצאים / ליקויים שדורש מענה ותיקון מעשי</span>
+                                <span class="text-xs text-slate-400">רוצים שאנשי מקצוע יתקנו את הממצאים בפועל ויסגרו את הפינה מקצה לקצה</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Output Summary Box -->
+                    <div class="lg:col-span-5 bg-slate-950/90 rounded-2xl p-6 border border-cyan-500/30 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+                                <h3 class="font-extrabold text-white text-lg">המעטפת המומלצת עבורך</h3>
+                                <span id="selected-count-badge" class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">2 תחומים</span>
+                            </div>
+
+                            <!-- Assigned Specialists -->
+                            <div class="mb-5">
+                                <span class="text-xs font-semibold text-slate-400 uppercase block mb-2">הרכב הצוות שיוקצה למשימה:</span>
+                                <div id="recommended-teams" class="flex flex-wrap gap-2">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Action Plan List -->
+                            <div class="mb-6">
+                                <span class="text-xs font-semibold text-slate-400 uppercase block mb-2">תוכנית פעולה מומלצת:</span>
+                                <ul id="recommended-actions" class="space-y-2.5 text-sm text-slate-200">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 pt-4 border-t border-slate-800">
+                            <button id="apply-scope-to-form-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>העבר מפרט זה לשיחת ייעוץ</span>
+                            </button>
+                            <button id="send-scope-whatsapp-btn" type="button" class="w-full py-3 px-5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-sm transition flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>שלח את המפרט ישירות בוואטסאפ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== FAQ ACCORDION ======================== -->
+    <section id="faq" class="relative z-10 py-20 lg:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 space-y-3">
+                <span class="text-cyan-400 font-bold text-sm tracking-wider uppercase">שאלות ותשובות</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">כל מה שחשוב לדעת לפני שמתחילים</h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-300 transition">
+                        <span>מה ההבדל ביניכם לבין חברת בדיקות חדירות (PT) רגילה?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/70 pt-4">
+                        חברת PT רגילה מסיימת את תפקידה ברגע שהיא שולחת לכם דו״ח ממצאים. משם, העסק שלכם נשאר להתמודד לבד עם פערים בקוד, ב-IIS או בענן. אצלנו הצוות כולל גם <strong>אנשי פיתוח ואנשי סיסטם מנוסים</strong> — כך שאנחנו לוקחים אחריות גם על תיקון הממצאים בפועל, הקשחת השרתים וביצוע בדיקה חוזרת עד שהסביבה מאובטחת לחלוטין.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-300 transition">
+                        <span>האם אתם מטפלים גם בדו״ח ממצאים שבוצע על ידי חברה אחרת?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/70 pt-4">
+                        בהחלט. עסקים רבים פונים אלינו אחרי שקיבלו דו״ח ממצאים מלקוח אסטרטגי, מחברת ביטוח או מספק PT חיצוני. אנחנו מנתחים את הדו״ח, מתעדפים את הסעיפים הקריטיים, מבצעים את התיקונים בקוד ובתשתית ה-IIS/סיסטם ומכינים אתכם למעבר חלק של בדיקת האימות (Retest).
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-300 transition">
+                        <span>האם בדיקת PT לסביבת פיתוח או הקשחת IIS עלולה להשבית את העבודה השוטפת?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/70 pt-4">
+                        לא. בדיקות בסביבת הפיתוח מתבצעות בתיאום מלא כדי לא לעצור ספרינטים של מתכנתים. בנוסף, כיוון שאנשי הסיסטם והפיתוח שלנו מבצעים הקשחות שרתי IIS תוך בדיקת תאימות מלאה לקוד האפליקציה, כל שינוי מוטמע בצורה מבוקרת עם תוכנית גיבוי מלאה וללא השבתת שירות.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-300 transition">
+                        <span>למה חשוב לאבטח את Google Workspace אם גוגל עצמה מאובטחת?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/70 pt-4">
+                        גוגל מאבטחת את התשתית שלה, אבל האחריות על הגדרות הארגון היא שלכם (מודל האחריות המשותפת). הגדרות ברירת מחדל עלולות לאפשר התחזות לדומיין של החברה שלכם במיילים, שיתוף קבצי Drive רגישים החוצה ללא בקרה, או חדירה לחשבונות עובדים. אנו מקשיחים את ה-Admin Console מקצה לקצה.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== CONTACT SECTION ======================== -->
+    <section id="contact" class="relative z-10 py-20 lg:py-28 bg-slate-900/50 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Contact Info Column -->
+                <div class="lg:col-span-5 space-y-7">
+                    <div class="space-y-3">
+                        <span class="text-cyan-400 font-bold text-sm tracking-wider uppercase">יצירת קשר ישירה</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-white">בואו נסגור את פערי האבטחה בעסק שלכם</h2>
+                        <p class="text-slate-300 leading-relaxed">
+                            השאירו פרטים לשיחת אפיון דיסקרטית ומקצועית עם מומחה סייבר מהצוות שלנו — ללא התחייבות וללא אותיות קטנות.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a id="contact-phone-link" href="tel:050-000-0000" class="flex items-center gap-4 p-4 rounded-2xl glass-card hover:border-cyan-400 transition">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone-call" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">מענה מהיר בטלפון</span>
+                                <span data-phone-display class="text-lg font-bold text-white font-mono">050-000-0000</span>
+                            </div>
+                        </a>
+
+                        <a id="contact-email-link" href="mailto:security@cybershield360.co.il" class="flex items-center gap-4 p-4 rounded-2xl glass-card hover:border-cyan-400 transition">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">דוא״ל לפניות ושליחת מפרטים</span>
+                                <span data-email-display class="text-base font-bold text-white font-mono">security@cybershield360.co.il</span>
+                            </div>
+                        </a>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl glass-card">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="lock" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">סודיות ודיסקרטיות מלאה</span>
+                                <span class="text-sm font-semibold text-slate-200">עבודה תחת הסכם סודיות (NDA) מלא מרגע הפנייה הראשונה</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Form Column -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card rounded-3xl p-7 sm:p-10 shadow-2xl border border-slate-700/80">
+                        <h3 class="text-2xl font-extrabold text-white mb-6">תיאום שיחת ייעוץ / הצעת מחיר</h3>
+                        
+                        <form id="lead-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fullName" class="block text-sm font-medium text-slate-300 mb-1.5">שם מלא *</label>
+                                    <input type="text" id="fullName" required placeholder="ישראל ישראלי" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                                </div>
+                                <div>
+                                    <label for="companyName" class="block text-sm font-medium text-slate-300 mb-1.5">שם החברה / העסק *</label>
+                                    <input type="text" id="companyName" required placeholder="שם הארגון בע״מ" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium text-slate-300 mb-1.5">טלפון נייד *</label>
+                                    <input type="tel" id="phone" required placeholder="050-1234567" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">אימייל עסקי *</label>
+                                    <input type="email" id="email" required placeholder="name@company.co.il" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="serviceTopic" class="block text-sm font-medium text-slate-300 mb-1.5">תחום עניין מרכזי</label>
+                                <select id="serviceTopic" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 transition">
+                                    <option value="מעטפת אבטחה מקיפה לעסק (360°)">מעטפת אבטחה מקיפה לעסק (360°)</option>
+                                    <option value="אבטחת שרתי IIS ותשתיות סיסטם">אבטחת שרתי IIS ותשתיות סיסטם</option>
+                                    <option value="אבטחת קוד ואפליקציות (AppSec)">אבטחת קוד ואפליקציות (AppSec)</option>
+                                    <option value="הקשחת ואבטחת Google Workspace">הקשחת ואבטחת Google Workspace</option>
+                                    <option value="בדיקת חדירות (PT) לסביבת פיתוח / ייצור">בדיקת חדירות (PT) לסביבת פיתוח / ייצור</option>
+                                    <option value="טיפול ותיקון ממצאי אבטחה / PT מקצה לקצה">טיפול ותיקון ממצאי אבטחה / PT מקצה לקצה</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="messageDetails" class="block text-sm font-medium text-slate-300 mb-1.5">פירוט קצר על הסביבה או הצורך שלכם</label>
+                                <textarea id="messageDetails" rows="4" placeholder="ספרו לנו בקצרה במה נוכל לעזור (למשל: הקשחת שרתי IIS, בדיקת PT לפני עלייה לאוויר, או תיקון ממצאים קיימים)..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit" class="flex-1 py-4 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-base shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                    <span>שלח פנייה למומחה סייבר</span>
+                                </button>
+                                <button type="button" id="form-whatsapp-btn" class="py-4 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 font-bold text-sm transition flex items-center justify-center gap-2">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <span>שלח בוואטסאפ</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Instant Feedback Message Box (No alert() used!) -->
+                        <div id="form-feedback" class="hidden mt-5 p-5 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 space-y-3">
+                            <div class="flex items-center gap-2.5 font-bold text-base text-emerald-300">
+                                <i data-lucide="check-circle-2" class="w-6 h-6 shrink-0"></i>
+                                <span>הפרטים הוכנו לשליחה בהצלחה!</span>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                כיוון שהאתר מתארח באופן סטטי ומאובטח (ללא מסד נתונים צד-שלישי חשוף), בחר איך תרצה להעביר אלינו את הפנייה המוכנה כעת בלחיצה אחת:
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-1">
+                                <a id="final-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i> פתיחה ושליחה בוואטסאפ
+                                </a>
+                                <a id="final-mailto-link" href="#" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                                    <i data-lucide="mail" class="w-4 h-4"></i> שליחה באמצעות תוכנת האימייל
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="relative z-10 bg-cyber-950 border-t border-slate-800/90 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-cyan-400"></i>
+                    </div>
+                    <div>
+                        <span data-brand-name class="font-extrabold text-white block leading-none">CyberShield 360</span>
+                        <span class="text-xs text-slate-400">אבטחת IIS, קוד, Google Workspace, בדיקות PT ותיקון ממצאים</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                    <a href="#services" class="hover:text-cyan-400 transition">שירותים</a>
+                    <a href="#team-advantage" class="hover:text-cyan-400 transition">הצוות שלנו</a>
+                    <a href="#estimator" class="hover:text-cyan-400 transition">אבחון לעסק</a>
+                    <a href="#faq" class="hover:text-cyan-400 transition">שאלות נפוצות</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition">צור קשר</a>
+                </div>
+
+                <div class="text-xs text-slate-500 text-center md:text-left">
+                    © <span id="current-year"></span> <span data-brand-name>CyberShield 360</span>. כל הזכויות שמורות.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Quick WhatsApp Button -->
+    <a id="floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="שיחה מהירה בוואטסאפ" class="fixed bottom-6 left-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-2xl shadow-emerald-500/30 transition transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline">ייעוץ סייבר מהיר</span>
+    </a>
+
+    <!-- ======================== APPLICATION JAVASCRIPT ======================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initialize Lucide Icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // 2. Apply SITE_CONFIG values across DOM
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            document.querySelectorAll('[data-brand-name]').forEach(el => {
+                el.textContent = SITE_CONFIG.brandName;
+            });
+            document.querySelectorAll('[data-phone-display]').forEach(el => {
+                el.textContent = SITE_CONFIG.phoneDisplay;
+            });
+            document.querySelectorAll('[data-email-display]').forEach(el => {
+                el.textContent = SITE_CONFIG.email;
+            });
+
+            const phoneLink = document.getElementById('contact-phone-link');
+            if (phoneLink) phoneLink.href = `tel:${SITE_CONFIG.phoneDisplay.replace(/[^0-9+]/g, '')}`;
+
+            const emailLink = document.getElementById('contact-email-link');
+            if (emailLink) emailLink.href = `mailto:${SITE_CONFIG.email}`;
+
+            const defaultWaText = encodeURIComponent(`שלום צוות ${SITE_CONFIG.brandName}, אשמח לפרטים לגבי שירותי אבטחת מידע וסייבר לעסק.`);
+            document.getElementById('floating-whatsapp').href = `https://wa.me/${SITE_CONFIG.phoneClean}?text=${defaultWaText}`;
+
+            // 3. Mobile Hamburger Menu Logic
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 4. Interactive Cyber Scope Estimator Logic
+            const checkboxes = document.querySelectorAll('.scope-checkbox');
+            const countBadge = document.getElementById('selected-count-badge');
+            const teamsContainer = document.getElementById('recommended-teams');
+            const actionsContainer = document.getElementById('recommended-actions');
+            const applyToFormBtn = document.getElementById('apply-scope-to-form-btn');
+            const sendScopeWaBtn = document.getElementById('send-scope-whatsapp-btn');
+
+            function getSelectedScopeData() {
+                const selectedValues = [];
+                const uniqueTeams = new Set();
+                const actions = [];
+
+                checkboxes.forEach(cb => {
+                    const parentLabel = cb.closest('.scope-option');
+                    if (cb.checked) {
+                        selectedValues.push(cb.value);
+                        uniqueTeams.add(cb.dataset.team);
+                        actions.push(cb.dataset.action);
+                        parentLabel.classList.add('border-cyan-500/60', 'bg-cyan-950/20');
+                    } else {
+                        parentLabel.classList.remove('border-cyan-500/60', 'bg-cyan-950/20');
+                    }
+                });
+
+                return { selectedValues, uniqueTeams: Array.from(uniqueTeams), actions };
+            }
+
+            function renderEstimatorSummary() {
+                const { selectedValues, uniqueTeams, actions } = getSelectedScopeData();
+                
+                countBadge.textContent = selectedValues.length === 0 
+                    ? 'לא נבחרו תחומים' 
+                    : `${selectedValues.length} תחומים נבחרו`;
+
+                teamsContainer.innerHTML = '';
+                actionsContainer.innerHTML = '';
+
+                if (selectedValues.length === 0) {
+                    teamsContainer.innerHTML = `<span class="text-xs text-slate-500">סמן לפחות תחום אחד מימין לקבלת הרכב צוות מומלץ.</span>`;
+                    actionsContainer.innerHTML = `<li class="text-xs text-slate-500">טרם נבחרו רכיבים לאבחון.</li>`;
+                    return;
+                }
+
+                uniqueTeams.forEach(team => {
+                    const pill = document.createElement('span');
+                    pill.className = 'px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold';
+                    pill.textContent = team;
+                    teamsContainer.appendChild(pill);
+                });
+
+                actions.forEach(act => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-start gap-2 text-xs sm:text-sm text-slate-200';
+                    li.innerHTML = `<span class="text-emerald-400 font-bold mt-0.5">✓</span><span>${act}</span>`;
+                    actionsContainer.appendChild(li);
+                });
+            }
+
+            checkboxes.forEach(cb => cb.addEventListener('change', renderEstimatorSummary));
+            renderEstimatorSummary(); // Initial calculation
+
+            // Pre-fill Contact Form from Estimator
+            applyToFormBtn.addEventListener('click', () => {
+                const { selectedValues } = getSelectedScopeData();
+                const messageField = document.getElementById('messageDetails');
+                if (selectedValues.length > 0) {
+                    messageField.value = `היי, ביצעתי אבחון מהיר באתר ואשמח להצעה עבור התחומים הבאים:\n- ${selectedValues.join('\n- ')}`;
+                }
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => document.getElementById('fullName').focus(), 600);
+            });
+
+            // Send Estimator Directly to WhatsApp
+            sendScopeWaBtn.addEventListener('click', () => {
+                const { selectedValues } = getSelectedScopeData();
+                const scopeText = selectedValues.length > 0 
+                    ? `שלום צוות ${SITE_CONFIG.brandName}, אשמח לשיחת ייעוץ בנושאים הבאים:\n• ${selectedValues.join('\n• ')}`
+                    : `שלום צוות ${SITE_CONFIG.brandName}, אשמח לשיחת ייעוץ בנושא אבטחת מידע לעסק.`;
+                window.open(`https://wa.me/${SITE_CONFIG.phoneClean}?text=${encodeURIComponent(scopeText)}`, '_blank');
+            });
+
+            // 5. FAQ Accordion Logic
+            document.querySelectorAll('.faq-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('.faq-icon');
+                    const isOpen = !content.classList.contains('hidden');
+
+                    // Close others cleanly
+                    document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                    document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+
+            // 6. Contact Form Submission & Direct WhatsApp Handler
+            const leadForm = document.getElementById('lead-form');
+            const feedbackBox = document.getElementById('form-feedback');
+            const finalWaLink = document.getElementById('final-whatsapp-link');
+            const finalMailLink = document.getElementById('final-mailto-link');
+            const formWaBtn = document.getElementById('form-whatsapp-btn');
+
+            function buildLeadMessage() {
+                const name = document.getElementById('fullName').value.trim() || 'לא צוין';
+                const company = document.getElementById('companyName').value.trim() || 'לא צוין';
+                const phone = document.getElementById('phone').value.trim() || 'לא צוין';
+                const email = document.getElementById('email').value.trim() || 'לא צוין';
+                const topic = document.getElementById('serviceTopic').value;
+                const details = document.getElementById('messageDetails').value.trim() || 'ללא פירוט נוסף';
+
+                return {
+                    subject: `פנייה חדשה מהאתר: ${company} - ${topic}`,
+                    body: `שלום צוות ${SITE_CONFIG.brandName},\n\nפרטי פנייה חדשה לאפיון אבטחת מידע:\n• שם מלא: ${name}\n• חברה: ${company}\n• טלפון: ${phone}\n• אימייל: ${email}\n• נושא מרכזי: ${topic}\n\nפירוט הצורך:\n${details}`
+                };
+            }
+
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const { subject, body } = buildLeadMessage();
+                
+                finalWaLink.href = `https://wa.me/${SITE_CONFIG.phoneClean}?text=${encodeURIComponent(body)}`;
+                finalMailLink.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            formWaBtn.addEventListener('click', () => {
+                const { body } = buildLeadMessage();
+                window.open(`https://wa.me/${SITE_CONFIG.phoneClean}?text=${encodeURIComponent(body)}`, '_blank');
+            });
+        });
+
+        // Global helper for service card buttons
+        function selectServiceForContact(serviceName) {
+            const selectEl = document.getElementById('serviceTopic');
+            if (selectEl) {
+                selectEl.value = serviceName;
+            }
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('fullName').focus(), 600);
+        }
+    </script>
+</body>
+</html>
